@@ -7,6 +7,20 @@ Versions align with [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased] — 2.4.0
+
+### Removed
+- **`io.github.carmelolg.jcal.examples`** — the example programs are no longer part of the
+  library jar. They moved to [JCAL-examples](https://github.com/carmelolg/JCAL-examples),
+  which depends on JCAL from Maven Central. The package was never a supported API.
+
+### Changed
+- JCAL is published on Maven Central (`io.github.carmelolg:jcal`).
+- `slf4j-simple` is now a test dependency: JCAL depends on `slf4j-api` only, so applications
+  choose their own logging binding.
+
+---
+
 ## [2.3.0] — 2026-11-25
 
 ### Added

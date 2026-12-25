@@ -40,6 +40,22 @@ crystal growth, and more.
 
 ---
 
+## 📥 Installation
+
+JCAL is on Maven Central:
+
+```xml
+<dependency>
+    <groupId>io.github.carmelolg</groupId>
+    <artifactId>jcal</artifactId>
+    <version>2.3.0</version>
+</dependency>
+```
+
+JCAL logs through `slf4j-api`: add the SLF4J binding you prefer (for example `slf4j-simple`).
+
+---
+
 ## 🚀 Quick Start
 
 ### 1. Define your states
@@ -172,6 +188,13 @@ CellularAutomataUIRunner.create(ca, new GameOfLifeRule())
 | `VonNeumann3DNeighborhood` | 3D         | 6          |
 | `Moore4DNeighborhood`      | 4D         | 80         |
 | `VonNeumann4DNeighborhood` | 4D         | 8          |
+
+---
+
+## 🧪 Examples
+
+Runnable examples (Game of Life, heat diffusion, 3D Life, SIR epidemic, live windows, GIF export)
+are in **[JCAL-examples](https://github.com/carmelolg/JCAL-examples)**.
 
 ---
 
