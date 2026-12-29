@@ -18,7 +18,7 @@ jobs:
     
     # Step 1 - Checks-out your repository under $GITHUB_WORKSPACE
     - name: Checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v5
       with:
           ref: master            # the release run starts from a tag; the site is committed to master
           submodules: recursive  # Fetch Hugo themes
