@@ -19,6 +19,11 @@ Versions align with [Semantic Versioning](https://semver.org/).
   into an animated, looping GIF (JDK only, no new dependency, works headless).
 - **`GameOfLifeGifExample`** — records Conway's Game of Life into a GIF.
 
+### Changed
+- JCAL is published on Maven Central (`io.github.carmelolg:jcal`).
+- `slf4j-simple` is now a test dependency: JCAL depends on `slf4j-api` only, so applications
+  choose their own logging binding.
+
 ### Fixed
 - The Surefire `argLine` replaced the JaCoCo agent, so no coverage report was generated.
 

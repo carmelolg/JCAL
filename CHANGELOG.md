@@ -7,17 +7,13 @@ Versions align with [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [Unreleased] — 2.4.0
+## [2.3.1] — 2026-12-29
 
 ### Removed
-- **`io.github.carmelolg.jcal.examples`** — the example programs are no longer part of the
-  library jar. They moved to [JCAL-examples](https://github.com/carmelolg/JCAL-examples),
-  which depends on JCAL from Maven Central. The package was never a supported API.
-
-### Changed
-- JCAL is published on Maven Central (`io.github.carmelolg:jcal`).
-- `slf4j-simple` is now a test dependency: JCAL depends on `slf4j-api` only, so applications
-  choose their own logging binding.
+- **`io.github.carmelolg.jcal.examples`** — the example programs are no longer shipped in the
+  library jar. They were demos, not part of the library API, so this is not a breaking change.
+  They moved to [JCAL-examples](https://github.com/carmelolg/JCAL-examples), which depends on
+  JCAL from Maven Central.
 
 ---
 
@@ -27,6 +23,11 @@ Versions align with [Semantic Versioning](https://semver.org/).
 - **`ui.GifRecorder`** — a `GenerationListener` that records the evolution of a 2D automaton
   into an animated, looping GIF (JDK only, no new dependency, works headless).
 - **`GameOfLifeGifExample`** — records Conway's Game of Life into a GIF.
+
+### Changed
+- JCAL is published on Maven Central (`io.github.carmelolg:jcal`).
+- `slf4j-simple` is now a test dependency: JCAL depends on `slf4j-api` only, so applications
+  choose their own logging binding.
 
 ### Fixed
 - The Surefire `argLine` replaced the JaCoCo agent, so no coverage report was generated.
@@ -218,7 +219,10 @@ Versions align with [Semantic Versioning](https://semver.org/).
 
 ---
 
-[Unreleased]: https://github.com/carmelolg/JCAL/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/carmelolg/JCAL/compare/v2.3.1...HEAD
+[2.3.1]: https://github.com/carmelolg/JCAL/compare/v2.3.0...v2.3.1
+[2.3.0]: https://github.com/carmelolg/JCAL/compare/v2.2.0...v2.3.0
+[2.2.0]: https://github.com/carmelolg/JCAL/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/carmelolg/JCAL/compare/2.0.0...v2.1.0
 [2.0.0]: https://github.com/carmelolg/JCAL/compare/2.0.0-rc2...2.0.0
 [2.0.0-rc2]: https://github.com/carmelolg/JCAL/compare/2.0.0-rc1...2.0.0-rc2

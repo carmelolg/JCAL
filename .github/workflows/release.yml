@@ -1,0 +1,56 @@
+name: release
+
+# Push a tag vX.Y.Z whose commit has <version>X.Y.Z</version> in pom.xml:
+# the jar goes to Maven Central, then the docs site is rebuilt.
+on:
+  push:
+    tags: [ 'v*' ]
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout the tag
+      uses: actions/checkout@v4
+
+    - name: Set up JDK 21, Maven Central credentials and the signing key
+      uses: actions/setup-java@v4
+      with:
+        java-version: '21'
+        distribution: 'temurin'
+        cache: maven
+        server-id: central
+        server-username: CENTRAL_USERNAME
+        server-password: CENTRAL_PASSWORD
+        gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
+        gpg-passphrase: MAVEN_GPG_PASSPHRASE
+
+    - name: Check that the tag matches the pom version
+      run: |
+        POM_VERSION=$(mvn -B -q help:evaluate -Dexpression=project.version -DforceStdout)
+        TAG_VERSION="${GITHUB_REF_NAME#v}"
+        echo "pom: $POM_VERSION, tag: $TAG_VERSION"
+        if [ "$POM_VERSION" != "$TAG_VERSION" ]; then
+          echo "::error::Tag $GITHUB_REF_NAME does not match pom version $POM_VERSION"
+          exit 1
+        fi
+        case "$POM_VERSION" in
+          *-SNAPSHOT) echo "::error::Refusing to release a SNAPSHOT version"; exit 1 ;;
+        esac
+
+    - name: Build, test, sign and publish to Maven Central
+      run: mvn -B clean deploy -P release -Dcentral.autoPublish=true -Dcentral.waitUntil=published
+      env:
+        CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+        CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
+        MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+
+  docs:
+    needs: publish
+    uses: ./.github/workflows/docs.yml
+    permissions:
+      contents: write

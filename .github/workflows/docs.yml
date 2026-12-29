@@ -1,9 +1,10 @@
 name: docs build
 
+# The site is published by the release workflow, after the jar is on Maven Central,
+# so the docs never announce a version that cannot be downloaded yet.
+# Run it by hand to publish a docs-only fix.
 on:
-  push:
-    branches: [ master ]
-    paths: [ 'docs/**', '.github/workflows/docs.yml' ]
+  workflow_call:
   workflow_dispatch:
 
 jobs:
@@ -19,6 +20,7 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v4
       with:
+          ref: master            # the release run starts from a tag; the site is committed to master
           submodules: recursive  # Fetch Hugo themes
           fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
 
@@ -52,6 +54,10 @@ jobs:
         git config --global user.name 'carmelolg'
         git config --global user.email 'carmelolagamba@hotmail.it'
         git add -A
-        git commit -m "docs automatic build"
-        git push
+        if git diff --cached --quiet; then
+          echo "The site did not change"
+        else
+          git commit -m "docs automatic build"
+          git push
+        fi
 

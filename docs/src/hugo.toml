@@ -8,8 +8,8 @@ publishDir   = ".."
 [params]
   description    = "Official documentation for JCAL — Java Cellular Automata Library"
   author         = "carmelolg"
-  version        = "2.3.0"
-  currentVersion = "v2.3.0"
+  version        = "2.3.1"
+  currentVersion = "v2.3.1"
   tagline        = "A lightweight Java library for Cellular Automata simulations"
   licenseName    = "CC BY-NC-SA 4.0"
   license        = "https://github.com/carmelolg/JCAL/blob/master/LICENSE.md"
@@ -17,11 +17,14 @@ publishDir   = ".."
   editBaseURL    = "https://github.com/carmelolg/JCAL/edit/master/docs/src/content"
   showEditButton = false
   logoText       = "JCAL"
-  quickStartURL  = "/v2.3.0/getting-started/getting-started/"
+  quickStartURL  = "/v2.3.1/getting-started/getting-started/"
   heroTitle      = "JCAL <span>Documentation</span>"
   dateFormat     = "January 2, 2006"
 
   # Multi-version support
+  [[params.versions]]
+    label = "v2.3.1"
+    url   = "/v2.3.1/"
   [[params.versions]]
     label = "v2.3.0"
     url   = "/v2.3.0/"
@@ -59,9 +62,9 @@ publishDir   = ".."
 [menu]
   [[menu.main]]
     name   = "Design"
-    url    = "/v2.3.0/design/"
+    url    = "/v2.3.1/design/"
     weight = 2
   [[menu.main]]
     name   = "Reference"
-    url    = "/v2.3.0/reference/"
+    url    = "/v2.3.1/reference/"
     weight = 3

@@ -11,20 +11,14 @@ toc: true
 
 - **Java 16 or later** (JCAL is compiled with `--release 16`)
 - **Maven 3.x** (or any build tool that supports Maven repositories)
-- A GitHub account with a personal access token (for GitHub Maven Registry)
 
 ---
 
 ## Installation
 
-### GitHub Maven Registry
+### Maven
 
-JCAL is published on the **GitHub Maven Registry**. You need a GitHub personal access
-token with `read:packages` scope configured in your `~/.m2/settings.xml`.
-
-Follow the
-[GitHub guide on authenticating to GitHub Packages](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-apache-maven-registry#authenticating-to-github-packages),
-then add the dependency to your `pom.xml`:
+JCAL is on **Maven Central**: no extra repository or credentials needed.
 
 ```xml
 <dependency>
@@ -34,27 +28,25 @@ then add the dependency to your `pom.xml`:
 </dependency>
 ```
 
-Also add the repository:
+### Gradle
 
-```xml
-<repositories>
-  <repository>
-    <id>github</id>
-    <url>https://maven.pkg.github.com/carmelolg/JCAL</url>
-  </repository>
-</repositories>
+```groovy
+implementation 'io.github.carmelolg:jcal:2.3.0'
 ```
 
-### Download the JAR
+### Logging
 
-Download the latest release JAR from the
-[Releases page](https://github.com/carmelolg/JCAL/releases) and add it to your
-project's build path as a local dependency.
+JCAL logs through `slf4j-api` only. Add the SLF4J binding you prefer, for example:
 
-{{< callout type="note" >}}
-Maven Central publication is planned for a future release. For now, the GitHub
-Maven Registry is the primary distribution channel.
-{{< /callout >}}
+```xml
+<dependency>
+  <groupId>org.slf4j</groupId>
+  <artifactId>slf4j-simple</artifactId>
+  <version>2.0.13</version>
+</dependency>
+```
+
+Without a binding JCAL still works, but its log messages are dropped.
 
 ---
 
