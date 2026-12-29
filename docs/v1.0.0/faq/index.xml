@@ -6,7 +6,7 @@
     <description>Official documentation for JCAL — Java Cellular Automata Library</description>
     <generator>Hugo</generator>
     <language>en</language>
-    <lastBuildDate>Wed, 25 Nov 2026 20:19:37 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 13:33:37 +0000</lastBuildDate>
     <atom:link href="https://carmelolg.github.io/JCAL/v1.0.0/faq/index.xml" rel="self" type="application/rss+xml"></atom:link>
     
     
@@ -20,7 +20,7 @@
 &lt;p&gt;JCAL is compiled with &lt;code&gt;--release 16&lt;/code&gt;, so it requires &lt;strong&gt;Java 16 or later&lt;/strong&gt;.&lt;/p&gt;
 &lt;h3 id=&#34;is-jcal-available-on-maven-central&#34;&gt;Is JCAL available on Maven Central?&lt;/h3&gt;
 &lt;p&gt;Not yet. JCAL is currently published on the &lt;strong&gt;GitHub Maven Registry&lt;/strong&gt;. See
-&lt;a href=&#34;../getting-started/&#34;&gt;Getting Started&lt;/a&gt; for installation instructions.&lt;/p&gt;
+&lt;a href=&#34;https://carmelolg.github.io/JCAL/v1.0.0/getting-started/&#34;&gt;Getting Started&lt;/a&gt; for installation instructions.&lt;/p&gt;
 &lt;h3 id=&#34;can-i-use-jcal-in-a-commercial-project&#34;&gt;Can I use JCAL in a commercial project?&lt;/h3&gt;
 &lt;p&gt;JCAL is licensed under
 &lt;a href=&#34;https://creativecommons.org/licenses/by-nc-sa/4.0/&#34;&gt;CC BY-NC-SA 4.0&lt;/a&gt;, which

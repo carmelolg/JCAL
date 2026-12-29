@@ -27,7 +27,7 @@
 
 
 
-<link rel="stylesheet" href="/JCAL/css/main.min.50359e498833ba5ee76f58bb81d27a1e77ffd4bc0b06546f3a6645d835b9bd87.css" integrity="sha256-UDWeSYgzul7nb1i7gdJ6Hnf/1LwLBlRvOmZF2DW5vYc=">
+<link rel="stylesheet" href="/JCAL/css/main.min.7013ff18e1bb4d82b0aff6da0e7a5946cf57f8497587633ff9074b051ef8528b.css" integrity="sha256-cBP/GOG7TYKwr/baDnpZRs9X&#43;El1h2M/&#43;QdLBR74Uos=">
 
 
 <link rel="stylesheet" href="/JCAL/css/shortcodes.css">
@@ -122,6 +122,8 @@
 
 <div class="sidebar-version">
   <select id="version-picker" class="version-picker" aria-label="Documentation version">
+    
+    <option value="/JCAL/v2.3.1/" >v2.3.1</option>
     
     <option value="/JCAL/v2.3.0/" >v2.3.0</option>
     
@@ -351,9 +353,9 @@ next state — never mutate the input cell.</p>
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="kt">boolean</span><span class="w"> </span><span class="n">isAlive</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cell</span><span class="p">.</span><span class="na">getCurrentStatus</span><span class="p">().</span><span class="na">equals</span><span class="p">(</span><span class="n">ALIVE</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">Cell</span><span class="w"> </span><span class="n">next</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Cell</span><span class="p">(</span><span class="n">DEAD</span><span class="p">,</span><span class="w"> </span><span class="n">cell</span><span class="p">.</span><span class="na">getCol</span><span class="p">(),</span><span class="w"> </span><span class="n">cell</span><span class="p">.</span><span class="na">getRow</span><span class="p">());</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">isAlive</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">aliveCount</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">3</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">isAlive</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">aliveCount</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="n">next</span><span class="p">.</span><span class="na">setCurrentStatus</span><span class="p">(</span><span class="n">ALIVE</span><span class="p">);</span><span class="w">       </span><span class="c1">// birth</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isAlive</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">aliveCount</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">2</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">aliveCount</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">3</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isAlive</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">aliveCount</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">aliveCount</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">3</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="n">next</span><span class="p">.</span><span class="na">setCurrentStatus</span><span class="p">(</span><span class="n">ALIVE</span><span class="p">);</span><span class="w">       </span><span class="c1">// survival</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">}</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
@@ -374,8 +376,8 @@ creating thousands of equal objects per generation. <code>CellState.equals</code
 <h2 id="running-the-automaton">Running the Automaton</h2>
 <p>Wire the rule together with a configured grid and call <code>run</code>:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="n">CellularAutomataConfiguration</span><span class="w"> </span><span class="n">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">CellularAutomataConfigurationBuilder</span><span class="p">()</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">.</span><span class="na">setWidth</span><span class="p">(</span><span class="n">20</span><span class="p">).</span><span class="na">setHeight</span><span class="p">(</span><span class="n">20</span><span class="p">)</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">.</span><span class="na">setTotalIterations</span><span class="p">(</span><span class="n">10</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">.</span><span class="na">setWidth</span><span class="p">(</span><span class="mi">20</span><span class="p">).</span><span class="na">setHeight</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">.</span><span class="na">setTotalIterations</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">.</span><span class="na">setDefaultStatus</span><span class="p">(</span><span class="n">DEAD</span><span class="p">)</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">.</span><span class="na">setNeighborhoodType</span><span class="p">(</span><span class="n">NeighborhoodType</span><span class="p">.</span><span class="na">MOORE</span><span class="p">)</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">.</span><span class="na">setInitalState</span><span class="p">(</span><span class="n">seedCells</span><span class="p">)</span><span class="w">
@@ -440,7 +442,7 @@ visualisation, see <a href="../ui-visualization/">UI Visualisation</a>.</p>
 <hr>
 <h2 id="see-also">See Also</h2>
 <ul>
-<li><a href="../getting-started/">Getting Started</a> — a complete Quick Start example.</li>
+<li><a href="/JCAL/v2.1.0/getting-started/">Getting Started</a> — a complete Quick Start example.</li>
 <li><a href="../configuration/">Configuration Reference</a> — all builder options.</li>
 <li><a href="../custom-state/">Custom State Objects</a> — enrich cell state beyond key/value strings.</li>
 </ul>

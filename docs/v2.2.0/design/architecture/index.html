@@ -27,7 +27,7 @@
 
 
 
-<link rel="stylesheet" href="/JCAL/css/main.min.50359e498833ba5ee76f58bb81d27a1e77ffd4bc0b06546f3a6645d835b9bd87.css" integrity="sha256-UDWeSYgzul7nb1i7gdJ6Hnf/1LwLBlRvOmZF2DW5vYc=">
+<link rel="stylesheet" href="/JCAL/css/main.min.7013ff18e1bb4d82b0aff6da0e7a5946cf57f8497587633ff9074b051ef8528b.css" integrity="sha256-cBP/GOG7TYKwr/baDnpZRs9X&#43;El1h2M/&#43;QdLBR74Uos=">
 
 
 <link rel="stylesheet" href="/JCAL/css/shortcodes.css">
@@ -122,6 +122,8 @@
 
 <div class="sidebar-version">
   <select id="version-picker" class="version-picker" aria-label="Documentation version">
+    
+    <option value="/JCAL/v2.3.1/" >v2.3.1</option>
     
     <option value="/JCAL/v2.3.0/" >v2.3.0</option>
     
@@ -624,7 +626,7 @@ O(1) flat-array indexing:</p>
 </span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
 </span></span></span></code></pre></div><h3 id="2-custom-state">2. Custom State</h3>
 <p><code>CellState</code> accepts any <code>Object</code> as its <code>value</code>:</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="n">CellState</span><span class="w"> </span><span class="n">complex</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">CellState</span><span class="p">(</span><span class="s">&#34;state&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">Map</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">&#34;temp&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">100</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;pressure&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">3</span><span class="p">));</span><span class="w">
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="n">CellState</span><span class="w"> </span><span class="n">complex</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">CellState</span><span class="p">(</span><span class="s">&#34;state&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">Map</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">&#34;temp&#34;</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;pressure&#34;</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">));</span><span class="w">
 </span></span></span></code></pre></div><p>Two <code>CellState</code> values are equal when both <code>key</code> and <code>value</code> are equal.</p>
 <h3 id="3-custom-2d-neighborhood">3. Custom 2D Neighborhood</h3>
 <p>Subclass <code>Neighborhood</code>:</p>

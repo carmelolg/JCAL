@@ -27,7 +27,7 @@
 
 
 
-<link rel="stylesheet" href="/JCAL/css/main.min.50359e498833ba5ee76f58bb81d27a1e77ffd4bc0b06546f3a6645d835b9bd87.css" integrity="sha256-UDWeSYgzul7nb1i7gdJ6Hnf/1LwLBlRvOmZF2DW5vYc=">
+<link rel="stylesheet" href="/JCAL/css/main.min.7013ff18e1bb4d82b0aff6da0e7a5946cf57f8497587633ff9074b051ef8528b.css" integrity="sha256-cBP/GOG7TYKwr/baDnpZRs9X&#43;El1h2M/&#43;QdLBR74Uos=">
 
 
 <link rel="stylesheet" href="/JCAL/css/shortcodes.css">
@@ -122,6 +122,8 @@
 
 <div class="sidebar-version">
   <select id="version-picker" class="version-picker" aria-label="Documentation version">
+    
+    <option value="/JCAL/v2.3.1/" >v2.3.1</option>
     
     <option value="/JCAL/v2.3.0/" selected>v2.3.0</option>
     
@@ -335,41 +337,26 @@
 <ul>
 <li><strong>Java 16 or later</strong> (JCAL is compiled with <code>--release 16</code>)</li>
 <li><strong>Maven 3.x</strong> (or any build tool that supports Maven repositories)</li>
-<li>A GitHub account with a personal access token (for GitHub Maven Registry)</li>
 </ul>
 <hr>
 <h2 id="installation">Installation</h2>
-<h3 id="github-maven-registry">GitHub Maven Registry</h3>
-<p>JCAL is published on the <strong>GitHub Maven Registry</strong>. You need a GitHub personal access
-token with <code>read:packages</code> scope configured in your <code>~/.m2/settings.xml</code>.</p>
-<p>Follow the
-<a href="https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-apache-maven-registry#authenticating-to-github-packages">GitHub guide on authenticating to GitHub Packages</a>,
-then add the dependency to your <code>pom.xml</code>:</p>
+<h3 id="maven">Maven</h3>
+<p>JCAL is on <strong>Maven Central</strong>: no extra repository or credentials needed.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="nt">&lt;dependency&gt;</span>
 </span></span><span class="line"><span class="cl">  <span class="nt">&lt;groupId&gt;</span>io.github.carmelolg<span class="nt">&lt;/groupId&gt;</span>
 </span></span><span class="line"><span class="cl">  <span class="nt">&lt;artifactId&gt;</span>jcal<span class="nt">&lt;/artifactId&gt;</span>
 </span></span><span class="line"><span class="cl">  <span class="nt">&lt;version&gt;</span>2.3.0<span class="nt">&lt;/version&gt;</span>
 </span></span><span class="line"><span class="cl"><span class="nt">&lt;/dependency&gt;</span>
-</span></span></code></pre></div><p>Also add the repository:</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="nt">&lt;repositories&gt;</span>
-</span></span><span class="line"><span class="cl">  <span class="nt">&lt;repository&gt;</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&lt;id&gt;</span>github<span class="nt">&lt;/id&gt;</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&lt;url&gt;</span>https://maven.pkg.github.com/carmelolg/JCAL<span class="nt">&lt;/url&gt;</span>
-</span></span><span class="line"><span class="cl">  <span class="nt">&lt;/repository&gt;</span>
-</span></span><span class="line"><span class="cl"><span class="nt">&lt;/repositories&gt;</span>
-</span></span></code></pre></div><h3 id="download-the-jar">Download the JAR</h3>
-<p>Download the latest release JAR from the
-<a href="https://github.com/carmelolg/JCAL/releases">Releases page</a> and add it to your
-project&rsquo;s build path as a local dependency.</p>
-<div class="callout callout-note" role="alert">
-  <div class="callout-icon"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg></div>
-  <div class="callout-body">
-    <div class="callout-title">Note</div>
-    <div>Maven Central publication is planned for a future release. For now, the GitHub
-Maven Registry is the primary distribution channel.</div>
-  </div>
-</div>
-
+</span></span></code></pre></div><h3 id="gradle">Gradle</h3>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-groovy" data-lang="groovy"><span class="line"><span class="cl"><span class="n">implementation</span> <span class="s1">&#39;io.github.carmelolg:jcal:2.3.0&#39;</span>
+</span></span></code></pre></div><h3 id="logging">Logging</h3>
+<p>JCAL logs through <code>slf4j-api</code> only. Add the SLF4J binding you prefer, for example:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="nt">&lt;dependency&gt;</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&lt;groupId&gt;</span>org.slf4j<span class="nt">&lt;/groupId&gt;</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&lt;artifactId&gt;</span>slf4j-simple<span class="nt">&lt;/artifactId&gt;</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&lt;version&gt;</span>2.0.13<span class="nt">&lt;/version&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="nt">&lt;/dependency&gt;</span>
+</span></span></code></pre></div><p>Without a binding JCAL still works, but its log messages are dropped.</p>
 <hr>
 <h2 id="quick-start-conways-game-of-life">Quick Start: Conway&rsquo;s Game of Life</h2>
 <p>The following example implements <strong>Conway&rsquo;s Game of Life</strong> — the most famous two-state
@@ -388,16 +375,16 @@ equal when both fields are equal.</p>
 <h3 id="step-2--specify-the-initial-condition">Step 2 — Specify the Initial Condition</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="c1">// A &#34;blinker&#34; — three vertically-aligned live cells</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="n">List</span><span class="o">&lt;</span><span class="n">Cell</span><span class="o">&gt;</span><span class="w"> </span><span class="n">seed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrays</span><span class="p">.</span><span class="na">asList</span><span class="p">(</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="n">Cell</span><span class="p">(</span><span class="n">alive</span><span class="p">,</span><span class="w"> </span><span class="n">5</span><span class="p">,</span><span class="w"> </span><span class="n">4</span><span class="p">),</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="n">Cell</span><span class="p">(</span><span class="n">alive</span><span class="p">,</span><span class="w"> </span><span class="n">5</span><span class="p">,</span><span class="w"> </span><span class="n">5</span><span class="p">),</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="n">Cell</span><span class="p">(</span><span class="n">alive</span><span class="p">,</span><span class="w"> </span><span class="n">5</span><span class="p">,</span><span class="w"> </span><span class="n">6</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="n">Cell</span><span class="p">(</span><span class="n">alive</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="n">Cell</span><span class="p">(</span><span class="n">alive</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">),</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="n">Cell</span><span class="p">(</span><span class="n">alive</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">)</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="p">);</span><span class="w">
 </span></span></span></code></pre></div><p>Every cell not listed here starts in the default (dead) state.</p>
 <h3 id="step-3--configure-the-grid">Step 3 — Configure the Grid</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="n">CellularAutomataConfiguration</span><span class="w"> </span><span class="n">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">CellularAutomataConfigurationBuilder</span><span class="p">()</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">.</span><span class="na">setWidth</span><span class="p">(</span><span class="n">10</span><span class="p">)</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">.</span><span class="na">setHeight</span><span class="p">(</span><span class="n">10</span><span class="p">)</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">.</span><span class="na">setTotalIterations</span><span class="p">(</span><span class="n">2</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">.</span><span class="na">setWidth</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">.</span><span class="na">setHeight</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">.</span><span class="na">setTotalIterations</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">.</span><span class="na">setDefaultStatus</span><span class="p">(</span><span class="n">dead</span><span class="p">)</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">.</span><span class="na">setNeighborhoodType</span><span class="p">(</span><span class="n">NeighborhoodType</span><span class="p">.</span><span class="na">MOORE</span><span class="p">)</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">.</span><span class="na">setInitialState</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span><span class="w">
@@ -420,9 +407,9 @@ equal when both fields are equal.</p>
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="kt">boolean</span><span class="w"> </span><span class="n">isAlive</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cell</span><span class="p">.</span><span class="na">getCurrentStatus</span><span class="p">().</span><span class="na">equals</span><span class="p">(</span><span class="n">alive</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">Cell</span><span class="w"> </span><span class="n">next</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Cell</span><span class="p">(</span><span class="n">dead</span><span class="p">,</span><span class="w"> </span><span class="n">cell</span><span class="p">.</span><span class="na">getCol</span><span class="p">(),</span><span class="w"> </span><span class="n">cell</span><span class="p">.</span><span class="na">getRow</span><span class="p">());</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">isAlive</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">aliveCount</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">3</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">isAlive</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">aliveCount</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="n">next</span><span class="p">.</span><span class="na">setCurrentStatus</span><span class="p">(</span><span class="n">alive</span><span class="p">);</span><span class="w">           </span><span class="c1">// birth</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isAlive</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">aliveCount</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">2</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">aliveCount</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">3</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isAlive</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">aliveCount</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">aliveCount</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">3</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="n">next</span><span class="p">.</span><span class="na">setCurrentStatus</span><span class="p">(</span><span class="n">alive</span><span class="p">);</span><span class="w">           </span><span class="c1">// survival</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">}</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="c1">// otherwise the cell stays/becomes dead</span><span class="w">
@@ -484,8 +471,9 @@ The blinker will have rotated 90° after one generation (2 iterations = back to 
     <li><a href="#prerequisites">Prerequisites</a></li>
     <li><a href="#installation">Installation</a>
       <ul>
-        <li><a href="#github-maven-registry">GitHub Maven Registry</a></li>
-        <li><a href="#download-the-jar">Download the JAR</a></li>
+        <li><a href="#maven">Maven</a></li>
+        <li><a href="#gradle">Gradle</a></li>
+        <li><a href="#logging">Logging</a></li>
       </ul>
     </li>
     <li><a href="#quick-start-conways-game-of-life">Quick Start: Conway&rsquo;s Game of Life</a>

@@ -27,7 +27,7 @@
 
 
 
-<link rel="stylesheet" href="/JCAL/css/main.min.50359e498833ba5ee76f58bb81d27a1e77ffd4bc0b06546f3a6645d835b9bd87.css" integrity="sha256-UDWeSYgzul7nb1i7gdJ6Hnf/1LwLBlRvOmZF2DW5vYc=">
+<link rel="stylesheet" href="/JCAL/css/main.min.7013ff18e1bb4d82b0aff6da0e7a5946cf57f8497587633ff9074b051ef8528b.css" integrity="sha256-cBP/GOG7TYKwr/baDnpZRs9X&#43;El1h2M/&#43;QdLBR74Uos=">
 
 
 <link rel="stylesheet" href="/JCAL/css/shortcodes.css">
@@ -122,6 +122,8 @@
 
 <div class="sidebar-version">
   <select id="version-picker" class="version-picker" aria-label="Documentation version">
+    
+    <option value="/JCAL/v2.3.1/" >v2.3.1</option>
     
     <option value="/JCAL/v2.3.0/" selected>v2.3.0</option>
     
@@ -340,10 +342,10 @@ JDK, so it adds no dependency, and it works on headless machines.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="n">CellRenderer</span><span class="w"> </span><span class="n">renderer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="n">ALIVE</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">GREEN</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">BLACK</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">GifRecorder</span><span class="w"> </span><span class="n">gif</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GifRecorder</span><span class="p">.</span><span class="na">create</span><span class="p">(</span><span class="n">Path</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">&#34;life.gif&#34;</span><span class="p">),</span><span class="w"> </span><span class="n">renderer</span><span class="p">)</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">.</span><span class="na">cellSize</span><span class="p">(</span><span class="n">8</span><span class="p">)</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">.</span><span class="na">delay</span><span class="p">(</span><span class="n">100</span><span class="p">)</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">.</span><span class="na">every</span><span class="p">(</span><span class="n">1</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">gif</span><span class="p">.</span><span class="na">record</span><span class="p">(</span><span class="n">GridSnapshot</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="n">0</span><span class="p">,</span><span class="w"> </span><span class="n">ca</span><span class="p">.</span><span class="na">getGrid</span><span class="p">()));</span><span class="w">   </span><span class="c1">// optional: initial state</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">.</span><span class="na">cellSize</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">.</span><span class="na">delay</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">.</span><span class="na">every</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">gif</span><span class="p">.</span><span class="na">record</span><span class="p">(</span><span class="n">GridSnapshot</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">ca</span><span class="p">.</span><span class="na">getGrid</span><span class="p">()));</span><span class="w">   </span><span class="c1">// optional: initial state</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">rule</span><span class="p">.</span><span class="na">addGenerationListener</span><span class="p">(</span><span class="n">gif</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">rule</span><span class="p">.</span><span class="na">run</span><span class="p">(</span><span class="n">ca</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
